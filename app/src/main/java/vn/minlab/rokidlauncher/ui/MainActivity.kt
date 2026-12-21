@@ -409,8 +409,7 @@ class MainActivity : AppCompatActivity() {
         tvRecentPreview.text = if (recents.isEmpty()) {
             "Chưa có lịch sử"
         } else {
-            recents.joinToString("
-") { "• ${it.displayLabel}" }
+            recents.joinToString("\n") { "• ${it.displayLabel}" }
         }
 
         homeSlots.clear()
@@ -658,8 +657,7 @@ class MainActivity : AppCompatActivity() {
             } else {
                 getString(R.string.mode_window_brightness)
             }
-            tvAdjustNote.text = "$modeText
-${getString(R.string.hint_adjust)}"
+            tvAdjustNote.text = "$modeText\n${getString(R.string.hint_adjust)}"
         } else if (screenMode == ScreenMode.ADJUST_VOLUME) {
             val pct = displayAudio.getVolumePercent()
             tvAdjustTitle.text = getString(R.string.title_volume)

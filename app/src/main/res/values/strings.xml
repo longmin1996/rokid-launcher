@@ -15,8 +15,7 @@
     <string name="section_pinned">ƯA DÙNG</string>
     <string name="section_recent">VỪA DÙNG</string>
     <string name="section_all_apps">TẤT CẢ ỨNG DỤNG</string>
-    <string name="empty_pinned">Chưa ghim app nào.
-Vào Cài đặt → Quản lý ứng dụng để ghim.</string>
+    <string name="empty_pinned">Chưa ghim app nào.\nVào Cài đặt → Quản lý ứng dụng để ghim.</string>
 
     <string name="quick_all_apps">Tất cả</string>
     <string name="quick_brightness">Sáng</string>
