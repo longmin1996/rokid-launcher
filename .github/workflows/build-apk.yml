@@ -1,0 +1,146 @@
+name: Build & Release RokidLauncher APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Tên phiên bản Release (để trống sẽ tự lấy theo versionName trong app/build.gradle.kts)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Auto-clean & Extract uploaded ZIP (Mobile workflow)
+        run: |
+          ZIP_FILE=$(find . -maxdepth 1 -type f -name "*.zip" | head -n 1)
+          if [ -n "$ZIP_FILE" ]; then
+            echo "Phát hiện file nén: $ZIP_FILE"
+            rm -rf /tmp/unzip_src
+            mkdir -p /tmp/unzip_src
+            unzip -qo "$ZIP_FILE" -d /tmp/unzip_src
+
+            SETTINGS_PATH=$(find /tmp/unzip_src -maxdepth 3 -name "settings.gradle.kts" | head -n 1)
+            if [ -z "$SETTINGS_PATH" ]; then
+              echo "Lỗi: Không tìm thấy settings.gradle.kts trong file zip!"
+              exit 1
+            fi
+            SRC_DIR=$(dirname "$SETTINGS_PATH")
+
+            rm -rf app gradle build.gradle.kts settings.gradle.kts gradle.properties README.md
+            rm -rf "$SRC_DIR/.github"
+
+            cp -rf "$SRC_DIR/." .
+            rm -f "$ZIP_FILE"
+            rm -rf /tmp/unzip_src
+
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: cập nhật mã nguồn sạch từ file zip [skip ci]"
+              git push
+            fi
+          else
+            echo "Không có file .zip mới, tiến hành build từ mã nguồn hiện tại."
+          fi
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Restore Consistent Debug Keystore
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            mkdir -p ~/.android
+            echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > ~/.android/debug.keystore
+            echo "Đã khôi phục khóa ký cố định từ GitHub Secret."
+          else
+            echo "Chưa cấu hình DEBUG_KEYSTORE_BASE64, dùng debug keystore mặc định."
+          fi
+
+      - name: Setup Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Extract App Version & Verify Signing Fingerprint
+        id: version
+        run: |
+          APP_VER=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts | head -n 1)
+          INPUT_TAG="${{ github.event.inputs.release_tag }}"
+          if [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+          else
+            TAG="v${APP_VER}"
+          fi
+          echo "app_ver=${APP_VER}" >> $GITHUB_OUTPUT
+          echo "tag=${TAG}" >> $GITHUB_OUTPUT
+
+          if [ -f ~/.android/debug.keystore ]; then
+            echo "=== Keystore SHA-1 / SHA-256 ==="
+            keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey 2>/dev/null | grep -E "SHA1:|SHA256:" || true
+          fi
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Rename APK with Version
+        run: |
+          mkdir -p release_out
+          cp app/build/outputs/apk/debug/app-debug.apk "release_out/RokidLauncher-${{ steps.version.outputs.tag }}.apk"
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RokidLauncher-${{ steps.version.outputs.tag }}
+          path: release_out/RokidLauncher-${{ steps.version.outputs.tag }}.apk
+          if-no-files-found: error
+
+      - name: Prepare Release Notes
+        run: |
+          TAG="${{ steps.version.outputs.tag }}"
+          APP_VER="${{ steps.version.outputs.app_ver }}"
+          cat << 'NOTE_EOF' > release_notes.md
+          ## RokidLauncher __TAG__ (Phiên bản __APP_VER__)
+
+          ### Tính năng chính (dành riêng cho Rokid RV101 / YodaOS-Sprite):
+          - **Màn hình chính chuẩn Android (`HOME` + `DEFAULT`):** Chọn trực tiếp trong *Ứng dụng mặc định trên màn hình chính*, không cần ADB và không cần chuột Bluetooth.
+          - **Giữ nguyên Wi-Fi & Bluetooth luôn bật:** Không có nút gạt tắt mạng tránh mất kết nối Hi Rokid; thanh trên cùng chỉ hiển thị trạng thái đọc thực tế và nhắc nhẹ khi vô tình bị tắt.
+          - **Giữ nguyên AI gốc (`"Hi Rokid"` & nhấn giữ gọng kính):** Không xin quyền micro, không chiếm thao tác nhấn giữ, trả các mã phím hệ thống khác về OS.
+          - **3 kiểu bố cục chọn 1 chạm:** *Tối giản*, *Cân đối (có Vừa dùng)* và *Đồng hồ kim* trên nền `#000000` chữ/viền xanh `#00FF66`.
+          - **Điều khiển 1 trục bằng gọng kính:** Mã phím `183` (tiến), `184` (lùi), `202` (chạm ngắn chọn `< 420 ms`), chống dội `240 ms`, tùy chọn đảo chiều vuốt.
+          - **Điều khiển nội bộ không văng về Sprite:** Chỉnh *Độ sáng*, *Âm lượng* (tự đóng sau 3 giây) và *Hẹn tắt màn hình* (`10s / 20s / 30s / Luôn sáng`).
+          - **Quản lý ứng dụng ngay trên kính:** Ghim tối đa 6 app, đổi thứ tự, đổi tên ngắn tiếng Việt, ẩn app rác/trùng tên, kèm nút quay về *Màn hình Sprite gốc* và *Đổi màn hình chính*.
+          - **100% tiếng Việt** & hỗ trợ tự kiểm tra cập nhật từ GitHub Releases.
+
+          ### Cài đặt:
+          - Tải tệp **`RokidLauncher-__TAG__.apk`** bên dưới và cài qua công cụ không dây (như `Rokid-APKs`).
+          - Đã hỗ trợ khóa ký cố định `DEBUG_KEYSTORE_BASE64` để cập nhật cài đè giữ nguyên cài đặt.
+          NOTE_EOF
+          sed -i "s/__TAG__/${TAG}/g; s/__APP_VER__/${APP_VER}/g" release_notes.md
+
+      - name: Create or Update GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.tag }}
+          name: RokidLauncher ${{ steps.version.outputs.tag }}
+          generate_release_notes: true
+          make_latest: true
+          body_path: release_notes.md
+          files: |
+            release_out/RokidLauncher-${{ steps.version.outputs.tag }}.apk

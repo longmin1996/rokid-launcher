@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_black">
+
+    <!-- ==================== LỚP 1: MÀN HÌNH CHÍNH (HOME) ==================== -->
+    <ScrollView
+        android:id="@+id/homeScrollView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true"
+        android:focusable="false"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/homeContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:focusable="false"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="14dp">
+
+            <!-- Thanh trạng thái trên cùng (CHỈ ĐỌC - không bấm được) -->
+            <LinearLayout
+                android:id="@+id/statusBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingBottom="6dp">
+
+                <TextView
+                    android:id="@+id/tvStatusLeft"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:focusable="false"
+                    android:maxLines="1"
+                    android:text="Wi-Fi  •  BT"
+                    android:textColor="@color/green_mid"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvStatusRight"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:focusable="false"
+                    android:maxLines="1"
+                    android:text="🔊 60%  •  85%"
+                    android:textColor="@color/green_bright"
+                    android:textSize="11sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Đường kẻ mảnh phân cách -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/green_dim" />
+
+            <!-- Banner nhắc bật lại Wi-Fi/BT (chỉ hiện khi vô tình bị tắt) -->
+            <TextView
+                android:id="@+id/tvNetworkWarning"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/bg_warning_banner_normal"
+                android:focusable="false"
+                android:gravity="center"
+                android:paddingStart="10dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="6dp"
+                android:text="@string/warn_wifi_off"
+                android:textColor="@color/amber_warn"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <!-- VÙNG ĐỒNG HỒ: Kiểu 1 (Tối giản) -->
+            <LinearLayout
+                android:id="@+id/heroMinimal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:focusable="false"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:paddingTop="12dp"
+                android:paddingBottom="10dp">
+
+                <TextView
+                    android:id="@+id/tvMinimalClock"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:focusable="false"
+                    android:includeFontPadding="false"
+                    android:text="15:09"
+                    android:textColor="@color/green_bright"
+                    android:textSize="48sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvMinimalDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:focusable="false"
+                    android:text="Thứ Hai, 21/12/2026"
+                    android:textColor="@color/green_mid"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <!-- VÙNG ĐỒNG HỒ: Kiểu 2 (Cân đối: Giờ trái + Vừa dùng phải) -->
+            <LinearLayout
+                android:id="@+id/heroBalanced"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="10dp"
+                android:paddingBottom="8dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:focusable="false"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvBalancedClock"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:focusable="false"
+                        android:includeFontPadding="false"
+                        android:text="15:09"
+                        android:textColor="@color/green_bright"
+                        android:textSize="38sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvBalancedDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:focusable="false"
+                        android:text="T2, 21/12"
+                        android:textColor="@color/green_mid"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_dock_item_normal"
+                    android:focusable="false"
+                    android:orientation="vertical"
+                    android:padding="8dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:focusable="false"
+                        android:text="@string/section_recent"
+                        android:textColor="@color/green_muted"
+                        android:textSize="9.5sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvRecentPreview"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="3dp"
+                        android:ellipsize="end"
+                        android:focusable="false"
+                        android:lineSpacingExtra="2dp"
+                        android:maxLines="2"
+                        android:text="Chưa có lịch sử"
+                        android:textColor="@color/green_bright"
+                        android:textSize="11.5sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- VÙNG ĐỒNG HỒ: Kiểu 3 (Đồng hồ kim bên phải) -->
+            <LinearLayout
+                android:id="@+id/heroAnalog"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingTop="8dp"
+                android:paddingBottom="6dp"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:focusable="false"
+                    android:orientation="vertical"
+                    android:paddingEnd="8dp">
+
+                    <TextView
+                        android:id="@+id/tvAnalogDigital"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:focusable="false"
+                        android:includeFontPadding="false"
+                        android:text="15:09"
+                        android:textColor="@color/green_bright"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvAnalogDate"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:focusable="false"
+                        android:text="Thứ Hai, 21/12"
+                        android:textColor="@color/green_mid"
+                        android:textSize="12sp" />
+
+                    <TextView
+                        android:id="@+id/tvAnalogSub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:focusable="false"
+                        android:text="Pin 85%  •  Sẵn sàng"
+                        android:textColor="@color/green_muted"
+                        android:textSize="10.5sp" />
+                </LinearLayout>
+
+                <vn.minlab.rokidlauncher.ui.AnalogClockView
+                    android:id="@+id/analogClockView"
+                    android:layout_width="86dp"
+                    android:layout_height="86dp"
+                    android:focusable="false" />
+            </LinearLayout>
+
+            <!-- Lưới App ghim (tối đa 6 app, 2 cột x 3 hàng) -->
+            <LinearLayout
+                android:id="@+id/pinnedGridContainer"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1"
+                android:focusable="false"
+                android:gravity="center_vertical"
+                android:orientation="vertical" />
+
+            <!-- Thanh 5 nút nhanh cố định dưới đáy -->
+            <LinearLayout
+                android:id="@+id/quickBarContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:focusable="false"
+                android:orientation="horizontal" />
+
+            <!-- Gợi ý thao tác ngắn gọn -->
+            <TextView
+                android:id="@+id/tvHomeHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:focusable="false"
+                android:gravity="center"
+                android:maxLines="1"
+                android:text="@string/hint_home"
+                android:textColor="@color/green_muted"
+                android:textSize="9.5sp" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ==================== LỚP 2: MENU DANH SÁCH (APP / CÀI ĐẶT / QUẢN LÝ) ==================== -->
+    <LinearLayout
+        android:id="@+id/listOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/overlay_backdrop"
+        android:clickable="true"
+        android:focusable="false"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="12dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvListTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:focusable="false"
+            android:paddingBottom="4dp"
+            android:text="@string/section_all_apps"
+            android:textColor="@color/green_bright"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvListSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:focusable="false"
+            android:paddingBottom="8dp"
+            android:text="@string/hint_list"
+            android:textColor="@color/green_muted"
+            android:textSize="10sp" />
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginBottom="8dp"
+            android:background="@color/green_dim" />
+
+        <ScrollView
+            android:id="@+id/listScrollView"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:focusable="false"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:id="@+id/listItemsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:focusable="false"
+                android:orientation="vertical" />
+        </ScrollView>
+    </LinearLayout>
+
+    <!-- ==================== LỚP 3: HỘP CHỈNH ĐỘ SÁNG / ÂM LƯỢNG ==================== -->
+    <FrameLayout
+        android:id="@+id/adjustOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#B8000000"
+        android:clickable="true"
+        android:focusable="false"
+        android:padding="22dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_panel_overlay"
+            android:focusable="false"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="18dp">
+
+            <TextView
+                android:id="@+id/tvAdjustTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:focusable="false"
+                android:text="@string/title_brightness"
+                android:textColor="@color/green_mid"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvAdjustValue"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:focusable="false"
+                android:text="80%"
+                android:textColor="@color/green_bright"
+                android:textSize="36sp"
+                android:textStyle="bold" />
+
+            <ProgressBar
+                android:id="@+id/pbAdjustBar"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:layout_marginTop="12dp"
+                android:max="100"
+                android:progress="80"
+                android:progressDrawable="@drawable/progress_hud_green" />
+
+            <TextView
+                android:id="@+id/tvAdjustNote"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:focusable="false"
+                android:gravity="center"
+                android:text="@string/hint_adjust"
+                android:textColor="@color/green_muted"
+                android:textSize="10.5sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- ==================== LỚP 4: THÔNG BÁO NỔI (TOAST HUD) ==================== -->
+    <TextView
+        android:id="@+id/tvHudToast"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="top|center_horizontal"
+        android:layout_marginTop="34dp"
+        android:background="@drawable/bg_panel_overlay"
+        android:focusable="false"
+        android:gravity="center"
+        android:paddingStart="14dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="14dp"
+        android:paddingBottom="6dp"
+        android:text=""
+        android:textColor="@color/green_bright"
+        android:textSize="11.5sp"
+        android:textStyle="bold"
+        android:visibility="gone" />
+
+    <!-- ==================== LỚP 5: MÀN HÌNH ĐEN NGHỈ (FALLBACK HẸN TẮT) ==================== -->
+    <FrameLayout
+        android:id="@+id/stealthSleepOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/bg_black"
+        android:clickable="true"
+        android:focusable="false"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvSleepHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom|center_horizontal"
+            android:layout_marginBottom="20dp"
+            android:alpha="0.22"
+            android:focusable="false"
+            android:text="@string/mode_sleep_black"
+            android:textColor="@color/green_muted"
+            android:textSize="10sp" />
+    </FrameLayout>
+</FrameLayout>
