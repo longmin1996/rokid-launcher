@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Rokid Home</string>
+    <string name="status_wifi_on">Wi-Fi</string>
+    <string name="status_wifi_idle">Wi-Fi~</string>
+    <string name="status_wifi_off">Wi-Fi Tắt</string>
+    <string name="status_bt_on">BT</string>
+    <string name="status_bt_conn">BT+</string>
+    <string name="status_bt_off">BT Tắt</string>
+
+    <string name="warn_boot_home_conflict">Wi-Fi/BT tắt do khởi động không qua Sprite — chạm để đổi lại Màn hình Sprite rồi bật lại kính</string>
+    <string name="warn_wifi_off">Wi-Fi đang tắt — chạm để mở Cài đặt mạng</string>
+    <string name="warn_bt_off">Bluetooth đang tắt — chạm để mở Cài đặt Bluetooth</string>
+    <string name="warn_both_off">Wi-Fi &amp; Bluetooth đang tắt — chạm để mở Cài đặt</string>
+
+    <string name="section_pinned">ƯA DÙNG</string>
+    <string name="section_recent">VỪA DÙNG</string>
+    <string name="section_all_apps">TẤT CẢ ỨNG DỤNG</string>
+    <string name="empty_pinned">Chưa ghim app nào.\nVào Cài đặt → Quản lý ứng dụng để ghim.</string>
+
+    <string name="quick_all_apps">Tất cả</string>
+    <string name="quick_brightness">Sáng</string>
+    <string name="quick_volume">Loa</string>
+    <string name="quick_timeout">Hẹn tắt</string>
+    <string name="quick_settings">Cài đặt</string>
+
+    <string name="hint_home">Vuốt: chọn  •  Chạm: mở  •  Giữ: AI gốc</string>
+    <string name="hint_list">Vuốt: chọn  •  Chạm: mở  •  Back / Đúp: đóng</string>
+    <string name="hint_adjust">Vuốt tiến/lùi: chỉnh  •  Tự đóng sau 3s</string>
+
+    <string name="title_brightness">ĐỘ SÁNG (GỐC + 15 VẠCH)</string>
+    <string name="title_volume">ÂM LƯỢNG LOA</string>
+    <string name="title_timeout">HẸN GIỜ TẮT MÀN HÌNH</string>
+    <string name="title_settings">CÀI ĐẶT LAUNCHER</string>
+    <string name="title_layout">CHỌN KIỂU BỐ CỤC</string>
+    <string name="title_text_dim">ĐỘ SÁNG CHỮ GIAO DIỆN</string>
+    <string name="title_manage_apps">QUẢN LÝ ỨNG DỤNG</string>
+    <string name="title_app_actions">THAO TÁC ỨNG DỤNG</string>
+    <string name="title_alias_picker">CHỌN TÊN RÚT GỌN</string>
+    <string name="title_info">THÔNG TIN ỨNG DỤNG</string>
+
+    <string name="back_home">← Quay lại Home</string>
+    <string name="back_prev">← Quay lại</string>
+    <string name="close_label">← Đóng</string>
+
+    <string name="layout_minimal">Tối giản (Đồng hồ số + 6 app ghim)</string>
+    <string name="layout_balanced">Cân đối (Giờ + Vừa dùng + 6 app ghim)</string>
+    <string name="layout_analog">Đồng hồ kim (Mặt kim bên phải + 6 app)</string>
+
+    <string name="mode_brightness_native">Theo đúng độ sáng gốc của kính (không rò sáng nền)</string>
+    <string name="mode_system_brightness">Đồng bộ toàn hệ thống &amp; thông báo đi đường</string>
+    <string name="mode_window_brightness">Chỉ trong Launcher (cấp quyền để áp cho thông báo)</string>
+</resources>

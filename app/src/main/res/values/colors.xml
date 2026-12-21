@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="green_bright">#00FF66</color>
+    <color name="green_mid">#32A860</color>
+    <color name="green_muted">#226B3F</color>
+    <color name="green_dim">#12301E</color>
+    <color name="amber_warn">#FFB300</color>
+    <color name="overlay_backdrop">#FF000000</color>
+</resources>
