@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_black">#000000</color>
+    <color name="transparent">#00000000</color>
+    <color name="green_bright">#00FF66</color>
+    <color name="green_mid">#38B86A</color>
+    <color name="green_muted">#267A48</color>
+    <color name="green_dim">#143822</color>
+    <color name="green_focus_fill">#00000000</color>
+    <color name="green_card_fill">#00000000</color>
+    <color name="amber_warn">#FFB300</color>
+    <color name="amber_fill">#00000000</color>
+    <color name="text_on_black">#E0FFE8</color>
+    <color name="overlay_backdrop">#FF000000</color>
+</resources>
